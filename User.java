@@ -7,22 +7,61 @@ public class User {
     private final String phone;     // Opcional
     private final String address;   // Opcional
 
-    // Constructor telescópico problemático
-    public User(String firstName, String lastName) {
-        this(firstName, lastName, 0);
+    // Constructor privado: solo el Builder puede crear usuarios
+    private User(Builder builder) {
+        this.firstName = builder.firstName;
+        this.lastName = builder.lastName;
+        this.age = builder.age;
+        this.phone = builder.phone;
+        this.address = builder.address;
     }
-    public User(String firstName, String lastName, int age) {
-        this(firstName, lastName, age, "");
+
+    public String getFirstName() { return firstName; }
+    public String getLastName() { return lastName; }
+    public int getAge() { return age; }
+    public String getPhone() { return phone; }
+    public String getAddress() { return address; }
+
+    @Override
+    public String toString() {
+        return "User{" +
+                "firstName='" + firstName + '\'' +
+                ", lastName='" + lastName + '\'' +
+                ", age=" + age +
+                ", phone='" + phone + '\'' +
+                ", address='" + address + '\'' +
+                '}';
     }
-    public User(String firstName, String lastName, int age, String phone) {
-        this(firstName, lastName, age, phone, "");
+
+    public static class Builder {
+        private final String firstName; // Obligatorio
+        private final String lastName;  // Obligatorio
+        private int age = 0;            // Opcional con valor por defecto
+        private String phone = "";      // Opcional con valor por defecto
+        private String address = "";    // Opcional con valor por defecto
+
+        public Builder(String firstName, String lastName) {
+            this.firstName = firstName;
+            this.lastName = lastName;
+        }
+
+        public Builder age(int age) {
+            this.age = age;
+            return this;
+        }
+
+        public Builder phone(String phone) {
+            this.phone = phone;
+            return this;
+        }
+
+        public Builder address(String address) {
+            this.address = address;
+            return this;
+        }
+
+        public User build() {
+            return new User(this);
+        }
     }
-    public User(String firstName, String lastName, int age, String phone, String address) {
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.age = age;
-        this.phone = phone;
-        this.address = address;
-    }
-    // ... Getters ...
 }
